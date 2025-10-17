@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelGo Premium - Explore the World</title>
+  <style>
+    /* Global Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #f9fafc; color: #222; overflow-x: hidden; scroll-behavior: smooth; }
+
+    /* Navbar */
+    nav {
+      background: rgba(10, 25, 47, 0.95);
+      color: #fff;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 5%;
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    nav .logo { font-size: 1.8rem; font-weight: 700; color: #38bdf8; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul li a {
+      color: #fff; text-decoration: none; font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover, nav ul li a.active { color: #38bdf8; }
+    .menu-btn { display: none; cursor: pointer; font-size: 1.8rem; }
+
+    /* Hero Section */
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.6)),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; color: #fff; position: relative;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      letter-spacing: 1px;
+      animation: fadeDown 1.5s ease;
+    }
+    .hero p {
+      margin-top: 15px; max-width: 600px; font-size: 1.2rem;
+      animation: fadeUp 1.5s ease;
+    }
+    .hero button {
+      margin-top: 30px;
+      background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+      border: none; padding: 12px 35px; border-radius: 50px;
+      color: #fff; font-size: 1rem; cursor: pointer;
+      box-shadow: 0 5px 20px rgba(14,165,233,0.3);
+      transition: all 0.3s ease;
+    }
+    .hero button:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(14,165,233,0.5); }
+
+    /* Section Base */
+    section { padding: 80px 5%; text-align: center; }
+    h2 {
+      font-size: 2.3rem; margin-bottom: 40px; color: #0f172a;
+      position: relative; display: inline-block;
+    }
+    h2::after {
+      content: ''; position: absolute; bottom: -8px; left: 50%;
+      transform: translateX(-50%);
+      width: 70px; height: 4px; background: #38bdf8; border-radius: 5px;
+    }
+
+    /* Destination Cards */
+    .destination-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px;
+    }
+    .destination {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .destination:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    .destination img { width: 100%; height: 220px; object-fit: cover; }
+    .destination h3 { padding: 15px; font-weight: 600; }
+
+    /* Premium Packages */
+    .package-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;
+    }
+    .package-card {
+      background: rgba(255,255,255,0.7);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+    .package-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .package-card img { width: 100%; height: 230px; object-fit: cover; }
+    .package-content { padding: 20px; }
+    .package-card h3 { font-size: 1.3rem; color: #0f172a; }
+    .package-card p { color: #555; font-size: 0.95rem; margin: 10px 0; }
+    .package-card h4 { color: #0ea5e9; font-size: 1.2rem; margin-bottom: 10px; }
+    .package-card button {
+      background: linear-gradient(45deg,#0ea5e9,#38bdf8);
+      color: #fff; border: none; border-radius: 25px;
+      padding: 10px 25px; cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .package-card button:hover { transform: scale(1.05); }
+
+    /* Booking Section */
+    .booking {
+      background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+    }
+    .booking form {
+      max-width: 600px; margin: 0 auto; background: #fff;
+      padding: 35px; border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+    }
+    form input, form select, form textarea {
+      width: 100%; padding: 12px; margin: 10px 0;
+      border: 1px solid #ccc; border-radius: 10px;
+      font-size: 1rem; outline: none; transition: 0.3s;
+    }
+    form input:focus, form select:focus, form textarea:focus {
+      border-color: #0ea5e9; box-shadow: 0 0 5px rgba(14,165,233,0.4);
+    }
+    form button {
+      background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+      color: #fff; border: none; padding: 12px 25px;
+      border-radius: 25px; cursor: pointer; font-weight: 600;
+      transition: all 0.3s;
+    }
+    form button:hover { transform: translateY(-2px); }
+
+    /* Contact */
+    .contact {
+      background: #1e293b; color: #fff; padding: 70px 5%;
+    }
+    .contact p { margin: 8px 0; font-size: 1rem; }
+
+    /* Footer */
+    footer { background: #0f172a; color: #fff; text-align: center; padding: 20px 0; }
+
+    /* Animations */
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+    .fade-in { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul { flex-direction: column; background: #0f172a; display: none; position: absolute; top: 70px; right: 0; width: 100%; text-align: center; }
+      nav ul.show { display: flex; }
+      .menu-btn { display: block; color: #fff; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">TravelGo</div>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+    <ul id="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#booking">Book</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <h1>Discover Luxury. Explore the World.</h1>
+    <p>TravelGo Premium brings you curated global experiences with comfort, elegance, and adventure.</p>
+    <button onclick="document.querySelector('#packages').scrollIntoView({behavior:'smooth'})">View Premium Packages</button>
+  </section>
+
+  <!-- Destinations -->
+  <section id="destinations" class="fade-in">
+    <h2>Top Destinations</h2>
+    <div class="destination-grid">
+      <div class="destination"><img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1" alt="Paris"><h3>Paris, France</h3></div>
+      <div class="destination"><img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad" alt="Maldives"><h3>Maldives</h3></div>
+      <div class="destination"><img src="https://images.unsplash.com/photo-1518684079-3c830dcef090" alt="Dubai"><h3>Dubai, UAE</h3></div>
+      <div class="destination"><img src="https://images.unsplash.com/photo-1526481280691-90694382d7e9" alt="Bali"><h3>Bali, Indonesia</h3></div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="fade-in">
+    <h2>Premium Travel Packages</h2>
+    <div class="package-grid">
+      <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1543340713-8a4bf3a4f3fc" alt="Paris">
+        <div class="package-content">
+          <h3>Paris Royal Getaway</h3>
+          <p>7 Days • Luxury stay near Eiffel Tower • Gourmet Dining • Private city tour</p>
+          <h4>₹1,29,999</h4>
+          <button onclick="scrollToBooking('Paris Royal Getaway')">Book Now</button>
+        </div>
+      </div>
+      <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1520342868574-5fa3804e551c" alt="Maldives">
+        <div class="package-content">
+          <h3>Maldives Ocean Bliss</h3>
+          <p>5 Days • Overwater villa • Private spa • Sunset cruise experience</p>
+          <h4>₹2,29,999</h4>
+          <button onclick="scrollToBooking('Maldives Ocean Bliss')">Book Now</button>
+        </div>
+      </div>
+      <div class="package-card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c" alt="Dubai">
+        <div class="package-content">
+          <h3>Dubai Elite Adventure</h3>
+          <p>6 Days • Desert Safari • Burj Khalifa suite • Helicopter city tour</p>
+          <h4>₹1,49,999</h4>
+          <button onclick="scrollToBooking('Dubai Elite Adventure')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" class="booking fade-in">
+    <h2>Book Your Premium Trip</h2>
+    <form id="bookingForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <select id="destination" required>
+        <option value="">Select Package</option>
+        <option>Paris Royal Getaway</option>
+        <option>Maldives Ocean Bliss</option>
+        <option>Dubai Elite Adventure</option>
+        <option>Bali Retreat</option>
+      </select>
+      <input type="date" id="date" required>
+      <textarea id="message" placeholder="Special Requests" rows="4"></textarea>
+      <button type="submit">Confirm Booking</button>
+    </form>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact fade-in">
+    <h2 style="color:#38bdf8;">Contact Us</h2>
+    <p>Email: support@travelgo.com</p>
+    <p>Phone: +91 98765 43210</p>
+    <p>Visit us for exclusive luxury offers!</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 TravelGo Premium. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.3 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Booking Form
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const dest = document.getElementById('destination').value;
+      alert(`✅ Thank you, ${name}! Your booking for "${dest}" has been confirmed.`);
+      form.reset();
+    });
+
+    // Scroll to booking with pre-fill
+    function scrollToBooking(packageName) {
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('destination').value = packageName;
+      }, 600);
+    }
+
+    // Mobile Menu Toggle
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('show');
+    }
+  </script>
+
+</body>
+</html>
